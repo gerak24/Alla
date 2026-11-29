@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3935430246242248178}
   - component: {fileID: 4923582215455200569}
   - component: {fileID: 1388439936608070187}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: StartWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1080950565398324537}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.5, y: 4, z: 0}
   m_LocalScale: {x: 2, y: 15, z: 1}
   m_ConstrainProportionsScale: 0

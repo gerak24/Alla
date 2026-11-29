@@ -1,12 +1,23 @@
+using System;
 using UnityEngine;
 
 namespace Brofist.Player
 {
     public class PlayerMovement : MonoBehaviour
     {
+        #region Refs
+
         [SerializeField] private Rigidbody2D rb;
         [SerializeField] private PlayerInputs inputs;
         [SerializeField] private Collider2D groundCheck;
+        [SerializeField] private Transform visuals;
+        [SerializeField] private Animator animator;
+        private static readonly int AnimVelocityX = Animator.StringToHash("VelocityX");
+        private static readonly int AnimVelocityY = Animator.StringToHash("VelocityY");
+        private static readonly int AnimJumping = Animator.StringToHash("Jumping");
+        private static readonly int AnimGrounded = Animator.StringToHash("Grounded");
+
+        #endregion
 
         public float movementSpeed = 5f;
 
@@ -30,12 +41,16 @@ namespace Brofist.Player
         {
             if (rb == null) rb = GetComponent<Rigidbody2D>();
             if (inputs == null) inputs = GetComponent<PlayerInputs>();
+            if (animator == null) animator = visuals.GetComponent<Animator>();
         }
 
         private void Update()
         {
             if (JumpInput)
                 _inputBufJumpsCounter = InputBufferTime;
+
+            Animate();
+            Flip(XInput);
         }
 
         private void FixedUpdate()
@@ -49,6 +64,26 @@ namespace Brofist.Player
                 velocity.y = FixedJump();
             rb.linearVelocity = velocity;
         }
+
+        #region Visuals
+
+        private void Animate()
+        {
+            var velocity = rb.linearVelocity;
+            var grounded = velocity.y <= 0f && Grounded();
+            animator.SetFloat(AnimVelocityX, Mathf.Abs(velocity.x));
+            animator.SetFloat(AnimVelocityY, velocity.normalized.y);
+            animator.SetBool(AnimJumping, velocity.normalized.y > 0.01);
+            animator.SetBool(AnimGrounded, grounded);
+        }
+
+        private void Flip(float xInput) =>
+            transform.localEulerAngles = xInput < 0 ? new Vector3(0, -180, 0) : Vector3.zero;
+
+        #endregion
+
+
+        #region Moves
 
         private float FixedMove(float xInput) => movementSpeed * xInput;
         private float FixedJump() => jumpHeight;
@@ -78,6 +113,10 @@ namespace Brofist.Player
                 _levitationCounter -= Time.fixedDeltaTime;
         }
 
+        #endregion
+
+        #region Checks
+
         private bool CanJump(bool grounded)
         {
             var canStartJump = grounded || _levitationCounter > 0f;
@@ -91,5 +130,7 @@ namespace Brofist.Player
                 jumpLm);
             return hit.collider;
         }
+
+        #endregion
     }
 }

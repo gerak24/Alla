@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace Brofist.Player
@@ -12,6 +11,7 @@ namespace Brofist.Player
         [SerializeField] private Collider2D groundCheck;
         [SerializeField] private Transform visuals;
         [SerializeField] private Animator animator;
+        [SerializeField] private SpriteRenderer spriteRenderer;
         private static readonly int AnimVelocityX = Animator.StringToHash("VelocityX");
         private static readonly int AnimVelocityY = Animator.StringToHash("VelocityY");
         private static readonly int AnimJumping = Animator.StringToHash("Jumping");
@@ -19,8 +19,9 @@ namespace Brofist.Player
 
         #endregion
 
+        //TODO: Направление персонажа для атаки
+        public int FacingDirection => spriteRenderer.flipX ? -1 : 1;
         public float movementSpeed = 5f;
-
         public float jumpHeight = 10f;
         public int jumpsCount = 1;
         public LayerMask jumpLm;
@@ -42,6 +43,7 @@ namespace Brofist.Player
             if (rb == null) rb = GetComponent<Rigidbody2D>();
             if (inputs == null) inputs = GetComponent<PlayerInputs>();
             if (animator == null) animator = visuals.GetComponent<Animator>();
+            if (spriteRenderer == null) spriteRenderer = visuals.GetComponent<SpriteRenderer>();
         }
 
         private void Update()
@@ -77,11 +79,15 @@ namespace Brofist.Player
             animator.SetBool(AnimGrounded, grounded);
         }
 
-        private void Flip(float xInput) =>
-            transform.localEulerAngles = xInput < 0 ? new Vector3(0, -180, 0) : Vector3.zero;
+        private void Flip(float xInput)
+        {
+            if (Mathf.Abs(xInput) <= 0.01f)
+                return;
+            spriteRenderer.flipX = xInput < 0f;
+        }
+
 
         #endregion
-
 
         #region Moves
 

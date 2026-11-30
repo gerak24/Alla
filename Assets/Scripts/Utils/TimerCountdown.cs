@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Brofist.Utils
 {
+    //TODO: Прыжок норм, этот тайме оставить для боевки и для статус-эффектов
     [Serializable]
     public class TimerCountdown
     {

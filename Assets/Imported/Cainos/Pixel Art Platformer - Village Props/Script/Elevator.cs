@@ -1,9 +1,7 @@
-﻿using UnityEngine;
+﻿using Cainos.Common;
+using UnityEngine;
 
-using Cainos.Common;
-using Cainos.Common;
-
-namespace Cainos.PixelArtPlatformer_VillageProps
+namespace Brofist.Imported.Cainos.Pixel_Art_Platformer___Village_Props.Script
 {
     public class Elevator : MonoBehaviour
     {

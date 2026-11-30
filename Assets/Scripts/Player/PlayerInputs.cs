@@ -1,8 +1,9 @@
-﻿using UnityEngine;
+﻿using Brofist.Domain;
+using UnityEngine;
 
 namespace Brofist.Player
 {
-    public class PlayerInputs : MonoBehaviour
+    public class PlayerInputs : DebugMonoBehaviourScript
     {
         public float xInput;
         public bool jumpInput;

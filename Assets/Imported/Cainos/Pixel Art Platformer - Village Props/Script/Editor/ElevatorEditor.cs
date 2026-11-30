@@ -1,6 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 using System.Collections;
+using Brofist.Imported.Cainos.Pixel_Art_Platformer___Village_Props.Script;
 using Cainos.Common;
 
 

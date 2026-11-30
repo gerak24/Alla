@@ -1,8 +1,9 @@
+using Brofist.Domain;
 using UnityEngine;
 
 namespace Brofist.Player
 {
-    public class PlayerMovement : MonoBehaviour
+    public class PlayerMovement : StatusableMonoBehaviourScript
     {
         #region Refs
 
@@ -85,7 +86,6 @@ namespace Brofist.Player
                 return;
             spriteRenderer.flipX = xInput < 0f;
         }
-
 
         #endregion
 

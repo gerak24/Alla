@@ -59,7 +59,7 @@ namespace Brofist.Player
         private void FixedUpdate()
         {
             var velocity = rb.linearVelocity;
-            var grounded = velocity.y <= 0f && Grounded();
+            var grounded = Grounded();
             UpdateGroundState(grounded);
 
             velocity.x = FixedMove(XInput);
@@ -73,7 +73,7 @@ namespace Brofist.Player
         private void Animate()
         {
             var velocity = rb.linearVelocity;
-            var grounded = velocity.y <= 0f && Grounded();
+            var grounded = Grounded();
             animator.SetFloat(AnimVelocityX, Mathf.Abs(velocity.x));
             animator.SetFloat(AnimVelocityY, velocity.normalized.y);
             animator.SetBool(AnimJumping, velocity.normalized.y > 0.01);

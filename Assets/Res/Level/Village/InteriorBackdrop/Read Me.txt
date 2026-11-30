@@ -1,0 +1,50 @@
+Внутренняя улица деревни
+
+В VillageScene включи в Hierarchy объекты Tilemap Background и Tilemap Middle.
+В Window → 2D → Tile Palette переключай Active Tilemap перед рисованием.
+У обеих Tilemap сетка 1 × 1 и Tile Anchor (0.5, 0.5, 0).
+
+Как рисовать сцену
+
+Background. Палитра Village - Interior Backdrop. Возьми Village Interior Strip
+за нижнюю левую ячейку. Штамп занимает 28 клеток вправо от этой ячейки. Для улицы
+своей длины используй секции по 4 клетки, Short Fence по 1 клетке и два края по
+1 клетке. Ставь их в один ряд без промежутков. Например, после штампа в x = 0
+следующую секцию ставь в x = 28. Оставляй участки с одним забором там, где будут
+кузница, заметные props и NPC. Дальние домики хорошо работают в просветах.
+
+Middle. Палитра Village - Buildings and Decor. Поставь крупные дома, кузницу,
+бочки и колодец. Крупный штамп выбирай за ячейку основания и ставь в пустую
+ячейку сразу над травой. Основание зайдёт под край земли на один пиксель.
+Ворота по краям можно поставить prefab-ами из BuildingPalette/Prefabs.
+Закрытый Boundary содержит вертикальный коллайдер, Open - Visual оставляет проход.
+Если слева уже есть невидимая стена, достаточно декоративного штампа ворот.
+
+Персонажи. Для NPC перед домами поставь Sorting Layer = Interact на Sprite Renderer.
+У спрайта Player в prefab сейчас Sorting Layer = Default. Если дома закрывают
+рыцаря, поставь Interact и на его Sprite Renderer.
+
+Foreground. На Tilemap Foreground остаётся земля. Траву поверх фундаментов можно
+дорисовать Ground Blend на отдельной Tilemap. Для игровых настилов используй
+отдельную Tilemap из следующего раздела.
+
+Как сделать полочку для прыжков
+
+Готовые настилы. В prefab Village Painting Layers есть дочерняя Tilemap
+Village Platforms с TilemapCollider2D. Рисуй на ней палитрой Village - Platforms.
+Например, L 01 + M 01 + M 01 + R 01 в соседних ячейках одного ряда.
+У этих тайлов Collider Type = Sprite, а у Tilemap физический Layer = StaticObj.
+При своей Tilemap добавь TilemapCollider2D, выключи Is Trigger и задай StaticObj.
+
+Отдельный предмет. Если надо стоять на декоративной полке, ящике или навесе,
+поставь отдельный GameObject с BoxCollider2D на слое StaticObj. Подгони верх
+коллайдера под видимую поверхность. Для тонкой полки можно начать с высоты
+0.10–0.20 Unity units. Для цельного препятствия подгони весь прямоугольник.
+
+Проход снизу. Для полки, через которую можно прыгнуть вверх, добавь на тот
+же GameObject PlatformEffector2D. В BoxCollider2D включи Used By Effector,
+оставь Is Trigger выключенным, в эффекторе включи Use One Way.
+
+Физический Layer и Sorting Layer задаются отдельно. Player проверяет землю
+через Jump Lm. У prefab слой StaticObj уже входит в эту маску. Если слой
+поменяется в сцене, проверь Jump Lm на экземпляре Player.

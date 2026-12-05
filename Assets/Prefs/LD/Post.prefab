@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7683633628914289399}
   - component: {fileID: 7228926166143528703}
   - component: {fileID: 6108870819031662841}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ PolygonCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 9c497a4ce1f356b448c0dd3eca091d35, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -249,7 +249,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5227676974021185897}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Post
   m_TagString: Untagged
   m_Icon: {fileID: 0}

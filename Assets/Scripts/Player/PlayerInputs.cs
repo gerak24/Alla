@@ -7,6 +7,7 @@ namespace Brofist.Player
     {
         public float xInput;
         public bool jumpInput;
+        public bool inputAttack;
 
         void Start()
         {
@@ -16,6 +17,7 @@ namespace Brofist.Player
         {
             xInput = Input.GetAxisRaw("Horizontal");
             jumpInput = Input.GetButtonDown("Jump");
+            inputAttack = Input.GetMouseButtonDown(0);
         }
 
         void FixedUpdate()

@@ -42,6 +42,7 @@ GameObject:
   - component: {fileID: 5843502495198936187}
   - component: {fileID: 770564940589802473}
   - component: {fileID: 821588432963004512}
+  - component: {fileID: 7500885370491616184}
   m_Layer: 22
   m_Name: Visual
   m_TagString: Untagged
@@ -146,6 +147,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7500885370491616184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343704050511614004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd3b513ba5edfef47863aaf8f11db295, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Utils.AnimEventConsumer
+  playerCombat: {fileID: 9176703754237634187}
 --- !u!1 &1993023801099725306
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,6 +196,7 @@ Transform:
   - {fileID: 18099185142348919}
   - {fileID: 5843502495198936187}
   - {fileID: 6325887056010227305}
+  - {fileID: 4365872099712707733}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &5847922127013943960
@@ -269,18 +284,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4900baf66281ebb4abb4c9bd8d4413c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerMovement
+  debugMode: 0
   rb: {fileID: 5847922127013943960}
   inputs: {fileID: 8612991866133879667}
   groundCheck: {fileID: 3315403939068542709}
   visuals: {fileID: 5843502495198936187}
   animator: {fileID: 821588432963004512}
-  spriteRenderer: {fileID: 0}
-  movementSpeed: 5
-  jumpHeight: 10
-  jumpsCount: 1
+  spriteRenderer: {fileID: 770564940589802473}
   jumpLm:
     serializedVersion: 2
     m_Bits: 3145728
+  movementSpeed: 5
+  jumpHeight: 10
+  jumpsCount: 1
 --- !u!114 &8612991866133879667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,8 +309,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f24e99032c004ed4a29d531d81d03719, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Player.PlayerInputs
+  debugMode: 0
   xInput: 0
   jumpInput: 0
+  inputAttack: 0
 --- !u!1 &2250676745052543953
 GameObject:
   m_ObjectHideFlags: 0
@@ -373,3 +391,118 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.2}
   m_EdgeRadius: 0
+--- !u!1 &7994288005896361759
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4365872099712707733}
+  - component: {fileID: 8352568755318542026}
+  - component: {fileID: 9176703754237634187}
+  m_Layer: 22
+  m_Name: AttackCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4365872099712707733
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7994288005896361759}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.543, y: 0.87, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 416566175653709338}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &8352568755318542026
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7994288005896361759}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.22985816, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.5363355, y: 1.2}
+  m_EdgeRadius: 0
+--- !u!114 &9176703754237634187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7994288005896361759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3126b18b3d4ac8f44af33f31d36547f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Player.PlayerCombat
+  debugMode: 0
+  attackCollider: {fileID: 8352568755318542026}
+  inputs: {fileID: 0}
+  animator: {fileID: 821588432963004512}
+  visuals: {fileID: 0}
+  attackLm:
+    serializedVersion: 2
+    m_Bits: 1048576
+  distance: 1.5
+  damage: 10
+  contactFilter:
+    useTriggers: 0
+    useLayerMask: 0
+    useDepth: 0
+    useOutsideDepth: 0
+    useNormalAngle: 0
+    useOutsideNormalAngle: 0
+    layerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    minDepth: 0
+    maxDepth: 0
+    minNormalAngle: 0
+    maxNormalAngle: 0

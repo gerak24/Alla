@@ -17,7 +17,10 @@ namespace Brofist.Player
         private static readonly int AnimVelocityY = Animator.StringToHash("VelocityY");
         private static readonly int AnimJumping = Animator.StringToHash("Jumping");
         private static readonly int AnimGrounded = Animator.StringToHash("Grounded");
-
+        private float XInput => inputs.xInput;
+        private bool JumpInput => inputs.jumpInput;
+        public LayerMask jumpLm;
+        
         #endregion
 
         //TODO: Направление персонажа для атаки
@@ -25,7 +28,7 @@ namespace Brofist.Player
         public float movementSpeed = 5f;
         public float jumpHeight = 10f;
         public int jumpsCount = 1;
-        public LayerMask jumpLm;
+       
 
         private const float InputBufferTime = 0.15f;
         private const float LevitationTime = 0.15f;
@@ -34,9 +37,6 @@ namespace Brofist.Player
         private float _levitationCounter;
         private int _jumpsUsed;
         private int JumpsAvailable => jumpsCount - _jumpsUsed;
-
-        private float XInput => inputs.xInput;
-        private bool JumpInput => inputs.jumpInput;
 
 
         public void Awake()

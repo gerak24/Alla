@@ -32055,11 +32055,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!212 &2036102500 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 770564940589802473, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-  m_PrefabInstance: {fileID: 8778133492669917561}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2050989058 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7340471575488319344, guid: 76e6298694adb42459323e2989736ebe, type: 3}
@@ -32559,15 +32554,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 7081944852095749465, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: spriteRenderer
+    - target: {fileID: 9176703754237634187, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
+      propertyPath: inputs
       value: 
-      objectReference: {fileID: 2036102500}
+      objectReference: {fileID: 8778133492669917564}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
+--- !u!114 &8778133492669917564 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8612991866133879667, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
+  m_PrefabInstance: {fileID: 8778133492669917561}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f24e99032c004ed4a29d531d81d03719, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Player.PlayerInputs
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

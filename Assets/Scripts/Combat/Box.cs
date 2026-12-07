@@ -8,10 +8,10 @@ namespace Brofist.Combat
 
         public void ReceiveDamage(float damage)
         {
-            if (HP <= 0)
-                Destroy(gameObject);
-
-            HP -= damage;
+            //  if (HP <= 0)
+            //      Destroy(gameObject);
+            //  HP -= damage;
+            Destroy(gameObject);
         }
     }
 }

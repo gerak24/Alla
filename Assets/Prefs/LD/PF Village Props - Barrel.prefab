@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2018365450437254146}
   - component: {fileID: 1515793881361588757}
   - component: {fileID: 2213089068918022443}
+  - component: {fileID: 6600960433433212865}
   m_Layer: 20
   m_Name: PF Village Props - Barrel
   m_TagString: Untagged
@@ -104,7 +105,7 @@ PolygonCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 6200000, guid: 9c497a4ce1f356b448c0dd3eca091d35, type: 2}
+  m_Material: {fileID: 6200000, guid: 2ecda34eff0c70b40843dd08c4df164e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -176,3 +177,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &6600960433433212865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018365450437254144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4f99bd79963a24994bb5de0b1fb8af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.Box
+  debugMode: 0
+  HP: 20

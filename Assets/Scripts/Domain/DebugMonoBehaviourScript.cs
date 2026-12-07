@@ -2,8 +2,7 @@ using UnityEngine;
 
 namespace Brofist.Domain
 {
-//TODO: Для update логов слишком тяжелый вызов, подумать надо ли оно вообще.
-    public class DebugMonoBehaviourScript : MonoBehaviour
+    public abstract class DebugMonoBehaviourScript : MonoBehaviour
     {
         [SerializeField] protected bool debugMode = false;
 

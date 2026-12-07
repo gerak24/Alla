@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Brofist.Combat
 {
     [CreateAssetMenu(fileName = "AttackLogicMelee", menuName = "Scriptable Objects/AttackLogicMelee")]
-    public class AttackLogicMelee : ScriptableObject
+    public class AttackLogicMelee : DebugScriptableObject
     {
         [SerializeField] protected string animAttackName;
         [HideInInspector] public int animAttackParamHash;
@@ -31,6 +31,7 @@ namespace Brofist.Combat
             attackCollider.Cast(castDir, contactFilter, raycasts, distance);
             foreach (var hit in raycasts)
             {
+                LogInfo($"PlayerCombat.Attack.hit: {hit.collider.gameObject.name}");
                 if (hit.transform.TryGetComponent(out IDamageable dmfTarget))
                     dmfTarget.ReceiveDamage(damage);
             }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Brofist.Player
 {
-    public class PlayerMovement : StatusableMonoBehaviourScript
+    public class PlayerMovement : DebugMonoBehaviourScript
     {
         #region Refs
 
@@ -23,7 +23,6 @@ namespace Brofist.Player
         
         #endregion
 
-        //TODO: Направление персонажа для атаки
         public int FacingDirection => spriteRenderer.flipX ? -1 : 1;
         public float movementSpeed = 5f;
         public float jumpHeight = 10f;

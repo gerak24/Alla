@@ -42,7 +42,6 @@ namespace Brofist.Player
 
         public void Attack()
         {
-            LogInfo("PlayerCombat.Attack");
             attackLogicMelee.Attack(attackCollider, contactFilter, attackLm, _movement.FacingDirection, distance);
         }
     }

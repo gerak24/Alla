@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 756a42a0356250649bba18de75670044, type: 3}
   m_Name: AttackLogicMelee
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.AttackLogicMelee
+  debugMode: 0
   animAttackName: BaseAttacking
-  damage: 10
+  animAttackParamHash: 1446717128
+  damage: 5

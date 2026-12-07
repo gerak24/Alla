@@ -173,6 +173,7 @@ GameObject:
   - component: {fileID: 1960874792448996994}
   - component: {fileID: 7081944852095749465}
   - component: {fileID: 8612991866133879667}
+  - component: {fileID: 77209291741310322}
   m_Layer: 22
   m_Name: Player
   m_TagString: Untagged
@@ -313,6 +314,38 @@ MonoBehaviour:
   xInput: 0
   jumpInput: 0
   inputAttack: 0
+--- !u!114 &77209291741310322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993023801099725306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed72c9dba03145b4e9de050c5834b538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.StatusableMonoBehaviourScript
+  debugMode: 0
+  currentHealth:
+    HitPoints: 100
+    ResistPhys: 0
+  healthStats: {fileID: 11400000, guid: 066d1955d304f014087e4ffd377193ce, type: 2}
+  onDie:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2250676745052543953
 GameObject:
   m_ObjectHideFlags: 0
@@ -484,14 +517,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Player.PlayerCombat
   debugMode: 0
   attackCollider: {fileID: 8352568755318542026}
-  inputs: {fileID: 0}
+  inputs: {fileID: 8612991866133879667}
   animator: {fileID: 821588432963004512}
-  visuals: {fileID: 0}
+  attackLogicMelee: {fileID: 11400000, guid: cc59cc4d205fd6340bc0b3e50c7bc082, type: 2}
   attackLm:
     serializedVersion: 2
     m_Bits: 1048576
   distance: 1.5
-  damage: 10
   contactFilter:
     useTriggers: 0
     useLayerMask: 0

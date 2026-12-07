@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1515793881361588757}
   - component: {fileID: 2213089068918022443}
   - component: {fileID: 2780312196557312299}
+  - component: {fileID: 3519893324002408504}
   m_Layer: 20
   m_Name: PF Village Props - Barrel
   m_TagString: Untagged
@@ -193,7 +194,33 @@ MonoBehaviour:
   currentHealth:
     HitPoints: 100
     ResistPhys: 0
+    Statuses: []
   healthStats: {fileID: 11400000, guid: b1e948c8de881fd408979f6e376dd6b5, type: 2}
   onDie:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3519893324002408504}
+        m_TargetAssemblyTypeName: Brofist.Combat.BarrelBreak, Assembly-CSharp
+        m_MethodName: Break
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3519893324002408504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018365450437254144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4f99bd79963a24994bb5de0b1fb8af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.BarrelBreak
+  debugMode: 0

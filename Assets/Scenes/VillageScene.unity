@@ -171,41 +171,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 200816117}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Break
-      objectReference: {fileID: 0}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Brofist.Combat.BarrelBreak, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2780312196557312299, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2018365450437254144, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 200816117}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
 --- !u!4 &19210946 stripped
 Transform:
@@ -413,24 +382,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Enemies.Spikes
   debugMode: 0
   damage: 5
---- !u!1 &200816111 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2018365450437254144, guid: 1509360826d6bb34587310ad4949fdd5, type: 3}
-  m_PrefabInstance: {fileID: 19210945}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &200816117
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 200816111}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e4f99bd79963a24994bb5de0b1fb8af, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.BarrelBreak
-  debugMode: 0
 --- !u!1001 &218468735
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1018,11 +969,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!95 &415580618 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 821588432963004512, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-  m_PrefabInstance: {fileID: 8778133492669917561}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &423220858
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1226,7 +1172,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 148.3, y: -2.2600002, z: -10}
+  m_LocalPosition: {x: 0.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2026,7 +1972,7 @@ Transform:
   m_GameObject: {fileID: 773943667}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 148.3, y: -2.2600002, z: -10}
+  m_LocalPosition: {x: 0.5, y: 4, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2723,17 +2669,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1297939840 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9176703754237634187, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-  m_PrefabInstance: {fileID: 8778133492669917561}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3126b18b3d4ac8f44af33f31d36547f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Player.PlayerCombat
 --- !u!1 &1312613869
 GameObject:
   m_ObjectHideFlags: 0
@@ -32822,11 +32757,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7674113342281740083, guid: 9cfd1ece461f1e5488243e378f265b83, type: 3}
   m_PrefabInstance: {fileID: 4517331819247542071}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1987043206 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1993023801099725306, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-  m_PrefabInstance: {fileID: 8778133492669917561}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1989617758
 GameObject:
   m_ObjectHideFlags: 0
@@ -33675,37 +33605,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 8778133492669917570}
-    - target: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Die
-      objectReference: {fileID: 0}
-    - target: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Brofist.Combat.PlayerDeath, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Die
-      objectReference: {fileID: 0}
-    - target: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      propertyPath: onDie.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 416566175653709338, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 145.8
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 416566175653709338, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.26
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 416566175653709338, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -33746,55 +33652,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1993023801099725306, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8778133492669917570}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
---- !u!114 &8778133492669917565 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7081944852095749465, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-  m_PrefabInstance: {fileID: 8778133492669917561}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987043206}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4900baf66281ebb4abb4c9bd8d4413c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerMovement
---- !u!50 &8778133492669917567 stripped
-Rigidbody2D:
-  m_CorrespondingSourceObject: {fileID: 5847922127013943960, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
-  m_PrefabInstance: {fileID: 8778133492669917561}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8778133492669917569 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 77209291741310322, guid: d7260432269dc9b45bf416ac3a68f8b4, type: 3}
   m_PrefabInstance: {fileID: 8778133492669917561}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987043206}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed72c9dba03145b4e9de050c5834b538, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.StatusableMonoBehaviourScript
---- !u!114 &8778133492669917570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987043206}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3184bf0a776f96544aea9b6fed44b79a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.PlayerDeath
-  debugMode: 0
-  movement: {fileID: 8778133492669917565}
-  combat: {fileID: 1297939840}
-  rb: {fileID: 8778133492669917567}
-  animator: {fileID: 415580618}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

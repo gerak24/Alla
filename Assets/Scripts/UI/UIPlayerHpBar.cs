@@ -12,7 +12,6 @@ namespace Brofist.UI
 
         void Update()
         {
-            LogInfo($"PlayerHpBar: {health.HealthPercent}");
             playerHpBar.value = health.HealthPercent;
         }
     }

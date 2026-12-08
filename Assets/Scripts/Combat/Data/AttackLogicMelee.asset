@@ -15,4 +15,4 @@ MonoBehaviour:
   debugMode: 0
   animAttackName: BaseAttacking
   animAttackParamHash: 1446717128
-  damage: 5
+  damage: 10

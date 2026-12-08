@@ -1,0 +1,132 @@
+fileFormatVersion: 2
+guid: 1a747e3de7fe47188ac815168a83a08e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: "Built-in image_gen\n\nUse case: stylized-concept. Asset type: one production pixel art hazard sprite for a 2D medieval forest side-scroller.\nCreate ONE small compact ground tile made of exactly four jagged sharpened broken wooden splinters protruding upwards from the same ground baseline. Draw new artwork. The supplied American Forest sprite sheet is only a scale and style reference; look at the tiny spike tile near the bottom left, but output just this one new wood hazard by itself.\nTrue low-resolution game pixel art: design at an effective native width of 15 pixels and height of 10 pixels, then display as a large nearest-neighbor enlargement on a transparent square canvas. Every color change should read as a hard, full square logical pixel. The tips are genuinely pointed, with one tall central fragment and shorter staggered fragments either side. Each stake is only about 3 logical pixels wide; angular asymmetric silhouettes and one light split-wood face per splinter. Roots touch a common flat horizontal bottom, only tiny shared dark root pixels if necessary, with clear V-shaped transparent spaces between spikes above the roots. Full-width compact low silhouette, width-to-height ratio about 1.5:1. Front-facing orthographic SIDE VIEW of the hazard as seen by a player in a pixel platformer, with no view from above.\nUse only 5–7 discrete colors: dark bark brown outline, muted warm brown body, pale warm tan fresh snapped fibres. Match the coarse scale of the reference terrain. Render the crisp enlarged sprite in the center and fill most of the available width with good clear margins. Keep the whole subject inside the canvas.\nReal transparent alpha outside the wood and in the gaps. No shadows outside the shape, no ground or grass, no dirt mound, no stones, no bolts, no planks forming a platform, no ropes, no text, no mockup, no checkerboard, no gradients, no anti-aliased blur, no blood."
+  assetBundleName: 
+  assetBundleVariant: 

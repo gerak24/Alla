@@ -9,19 +9,11 @@ namespace Brofist.Player
         public bool jumpInput;
         public bool inputAttack;
 
-        void Start()
-        {
-        }
-
         void Update()
         {
             xInput = Input.GetAxisRaw("Horizontal");
             jumpInput = Input.GetButtonDown("Jump");
             inputAttack = Input.GetMouseButtonDown(0);
-        }
-
-        void FixedUpdate()
-        {
         }
     }
 }

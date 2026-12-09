@@ -1,8 +1,8 @@
 using System.Collections.Generic;
+using Brofist.Imported.Cainos.Common.Script.Utils;
 using UnityEngine;
-using Cainos.Common;
 
-namespace Cainos.PixelArtPlatformer_VillageProps
+namespace Brofist.Imported.Cainos.Pixel_Art_Platformer___Village_Props.Script
 {
     public class BoundingPlatform : MonoBehaviour
     {

@@ -1,7 +1,6 @@
-using System;
 using Brofist.Domain;
+using Brofist.Utils;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Brofist.Combat
 {
@@ -11,6 +10,7 @@ namespace Brofist.Combat
 
         [SerializeField] private Collider2D colliderProj;
         [SerializeField] private Rigidbody2D rb;
+        [SerializeField] private SelfDestruction selfDestruction;
 
         #endregion
 
@@ -25,6 +25,8 @@ namespace Brofist.Combat
         private void Awake()
         {
             if (colliderProj == null) colliderProj = GetComponent<Collider2D>();
+            if (rb == null) rb = GetComponent<Rigidbody2D>();
+            if (selfDestruction == null) selfDestruction = GetComponent<SelfDestruction>();
         }
 
         private void FixedUpdate()
@@ -32,8 +34,11 @@ namespace Brofist.Combat
             rb.linearVelocity = direction.normalized * speed;
         }
 
-        public void Init(Collider2D spawnerCollider)
+        public void Init(Collider2D spawnerCollider, Vector3 initDirection)
         {
+            direction = initDirection;
+            var angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            rb.rotation = angle;
             if (colliderProj != null && spawnerCollider != null)
                 Physics2D.IgnoreCollision(colliderProj, spawnerCollider);
         }
@@ -50,6 +55,7 @@ namespace Brofist.Combat
             if (damageable != null)
             {
                 speed = 0f;
+                selfDestruction.enabled = true;
                 rb.linearVelocity = Vector2.zero;
                 damageable.ReceiveDamage(damage);
                 LogInfo($"{other.gameObject.name} has been hit by Spikes");

@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using UnityEngine;
 
-namespace Cainos.Common
+namespace Brofist.Imported.Cainos.Common.Script.Inspector
 {
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false)]
     public class AssetsOnlyAttribute : PropertyAttribute

@@ -1,11 +1,7 @@
-﻿using UnityEditor;
-using UnityEngine;
-using System.Collections;
-using Brofist.Imported.Cainos.Pixel_Art_Platformer___Village_Props.Script;
-using Cainos.Common;
+﻿using Brofist.Imported.Cainos.Common.Script.Inspector;
+using UnityEditor;
 
-
-namespace Cainos.PixelArtPlatformer_VillageProps
+namespace Brofist.Imported.Cainos.Pixel_Art_Platformer___Village_Props.Script.Editor
 {
     [CustomEditor(typeof(Elevator))]
     public class ElevatorEditor : InspectorEditor

@@ -4,7 +4,7 @@ namespace Brofist.Domain
 {
     public abstract class DebugMonoBehaviourScript : MonoBehaviour
     {
-        [SerializeField] protected bool debugMode = false;
+        [SerializeField] protected bool debugMode;
 
         protected void LogInfo(string message)
         {

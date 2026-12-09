@@ -78,8 +78,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1067338303
+  m_SortingLayer: 5
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7036783522407398272, guid: 032ae2ff670891a49a27691dfabe191b, type: 3}
@@ -127,6 +127,7 @@ GameObject:
   - component: {fileID: -310563482257200584}
   - component: {fileID: 8583731412278335806}
   - component: {fileID: 8286303871313717872}
+  - component: {fileID: 8608090392111076925}
   m_Layer: 0
   m_Name: Fire_Blow
   m_TagString: Untagged
@@ -165,6 +166,7 @@ MonoBehaviour:
   debugMode: 0
   colliderProj: {fileID: 8583731412278335806}
   rb: {fileID: 8286303871313717872}
+  selfDestruction: {fileID: 0}
   damage: 25
   speed: 0
   direction: {x: 0, y: 1, z: 0}
@@ -241,3 +243,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &8608090392111076925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870430237273527424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5677194d62541b89dee89cebdaebb1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Utils.SelfDestruction
+  debugMode: 0
+  lifetime: 0.25

@@ -2,7 +2,7 @@
 
 using UnityEngine;
 
-namespace Cainos.Common
+namespace Brofist.Imported.Cainos.Common.Script.Utils
 {
     [System.Serializable]
     public struct SecondOrderDynamics

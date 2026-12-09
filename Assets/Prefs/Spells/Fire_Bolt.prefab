@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5192053046118954311}
   - component: {fileID: 634448132747999200}
   - component: {fileID: 8233606633905730762}
+  - component: {fileID: 5243723306309375110}
   m_Layer: 0
   m_Name: Fire_Bolt
   m_TagString: Untagged
@@ -28,8 +29,8 @@ Transform:
   m_GameObject: {fileID: 4874291101148684872}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 191.77771, y: -5.546905, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 191.781, y: -5.546905, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8605329518440908876}
@@ -50,9 +51,10 @@ MonoBehaviour:
   debugMode: 0
   colliderProj: {fileID: 634448132747999200}
   rb: {fileID: 8233606633905730762}
+  selfDestruction: {fileID: 0}
   damage: 5
   speed: 3
-  direction: {x: -1, y: 0, z: 0}
+  direction: {x: 0, y: 0, z: 0}
 --- !u!61 &634448132747999200
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -126,6 +128,20 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &5243723306309375110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4874291101148684872}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5677194d62541b89dee89cebdaebb1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Brofist.Utils.SelfDestruction
+  debugMode: 0
+  lifetime: 0.25
 --- !u!1 &5338392979347698030
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,7 +226,7 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3400313260025505526, guid: 9d6eca86a6d53eb49bfe9eb3c425230a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 0.16, y: 0.16}

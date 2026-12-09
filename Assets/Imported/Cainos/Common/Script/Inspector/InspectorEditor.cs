@@ -32,7 +32,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-namespace Cainos.Common
+namespace Brofist.Imported.Cainos.Common.Script.Inspector
 {
     public class InspectorEditor : Editor
     {

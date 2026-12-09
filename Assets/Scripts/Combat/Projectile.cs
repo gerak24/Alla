@@ -32,21 +32,25 @@ namespace Brofist.Combat
             rb.linearVelocity = direction.normalized * speed;
         }
 
-        public void Init(float initSpeed, Vector3 initdirection, Collider2D colliderSpawner = null)
+        public void Init(Collider2D spawnerCollider)
         {
-            speed = initSpeed;
-            direction = initdirection;
-            if (colliderSpawner == null)
-                Physics2D.IgnoreCollision(colliderProj, colliderSpawner);
+            if (colliderProj != null && spawnerCollider != null)
+                Physics2D.IgnoreCollision(colliderProj, spawnerCollider);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            speed = 0f;
-            var damageable = other.GetComponent<IDamageable>();
+            if (other.isTrigger)
+                return;
 
+            var target = other.GetComponentInParent<IDamageable>();
+            if (target == null)
+                return;
+            var damageable = other.GetComponent<IDamageable>();
             if (damageable != null)
             {
+                speed = 0f;
+                rb.linearVelocity = Vector2.zero;
                 damageable.ReceiveDamage(damage);
                 LogInfo($"{other.gameObject.name} has been hit by Spikes");
             }

@@ -1,4 +1,5 @@
 using Brofist.Domain;
+using Brofist.Player;
 using UnityEngine;
 
 namespace Brofist.Combat
@@ -14,13 +15,10 @@ namespace Brofist.Combat
         #endregion
 
         #region Options
-
-        [SerializeField] private float projectileSpeed = 0.6f;
-        [SerializeField] private float projectileLifeTime = 0.6f;
-        private Vector3 _projectileDirection = Vector3.right;
         
-        #endregion
+        private Vector3 _projectileDirection = Vector3.right;
 
+        #endregion
 
 
         private void Awake()
@@ -28,12 +26,20 @@ namespace Brofist.Combat
             if (attackT == null) attackT = GetComponent<Transform>();
         }
 
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (other.isTrigger || other.GetComponentInParent<PlayerMovement>() == null)
+                return;
+
+            Spawn();
+        }
+
         [ContextMenu("Spawn")]
         public void Spawn()
         {
             var spawnInst = Instantiate(projectilePrefab, attackT.position, Quaternion.identity);
             if (spawnInst.TryGetComponent<Projectile>(out var projectile))
-                projectile.Init(projectileSpeed, _projectileDirection, collider);
+                projectile.Init(collider);
         }
     }
 }

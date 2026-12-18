@@ -1,18 +1,17 @@
-﻿using Brofist.Domain;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Brofist.Player
 {
-    public class PlayerInputs : DebugMonoBehaviourScript
+    public class PlayerInputs : MonoBehaviour
     {
-        public float xInput;
-        public bool jumpInput;
+        public float inputX;
+        public bool inputJump;
         public bool inputAttack;
 
         void Update()
         {
-            xInput = Input.GetAxisRaw("Horizontal");
-            jumpInput = Input.GetButtonDown("Jump");
+            inputX = Input.GetAxisRaw("Horizontal");
+            inputJump = Input.GetButtonDown("Jump");
             inputAttack = Input.GetMouseButtonDown(0);
         }
     }

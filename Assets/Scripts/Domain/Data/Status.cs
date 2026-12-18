@@ -2,7 +2,7 @@
 
 namespace Brofist.Domain.Data
 {
-    public class Status : DebugScriptableObject
+    public class Status : DebuggableScriptableObject
     {
         public Status(Guid id, string name)
         {

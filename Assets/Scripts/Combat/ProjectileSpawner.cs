@@ -3,21 +3,16 @@ using UnityEngine;
 
 namespace Brofist.Combat
 {
-    public class ProjectileSpawner : DebugMonoBehaviourScript
+    public class ProjectileSpawner : DebuggableMonoBehaviour
     {
-        #region Refs
-
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private Transform attackT;
         [SerializeField] private Collider2D collider;
 
-        #endregion
 
-        #region Options
-
+        [Header("Options")] 
+        [SerializeField] private float projSpeed = 6f;
         [SerializeField] private Vector3 projectileDirection = Vector3.right;
-
-        #endregion
 
 
         private void Awake()
@@ -30,7 +25,7 @@ namespace Brofist.Combat
         {
             var spawnInst = Instantiate(projectilePrefab, attackT.position, Quaternion.identity);
             if (spawnInst.TryGetComponent<Projectile>(out var projectile))
-                projectile.Init(collider, projectileDirection);
+                projectile.Initialize(projSpeed, projectileDirection, collider);
         }
     }
 }

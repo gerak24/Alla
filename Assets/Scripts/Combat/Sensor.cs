@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 namespace Brofist.Combat
 {
-    public class Sensor : DebugMonoBehaviourScript
+    public class Sensor : DebuggableMonoBehaviour
     {
         #region Refs
 

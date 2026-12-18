@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Brofist.Utils
 {
-    public class SelfDestruction : DebugMonoBehaviourScript
+    public class SelfDestruction : DebuggableMonoBehaviour
     {
         [SerializeField] private float lifetime = 0.25f;
 

@@ -4,23 +4,16 @@ using UnityEngine;
 
 namespace Brofist.Combat
 {
-    public class Projectile : DebugMonoBehaviourScript
+    public class Projectile : DebuggableMonoBehaviour
     {
-        #region Refs
-
-        [SerializeField] private Collider2D colliderProj;
+        [Header("Refs")] [SerializeField] private Collider2D colliderProj;
         [SerializeField] private Rigidbody2D rb;
         [SerializeField] private SelfDestruction selfDestruction;
 
-        #endregion
-
-        #region Options
-
-        [SerializeField] private float damage = 5f;
+        [Header("Options")] [SerializeField] private float damage = 5f;
         [SerializeField] private float speed = 3f;
         [SerializeField] private Vector3 direction = Vector3.right;
 
-        #endregion
 
         private void Awake()
         {
@@ -34,9 +27,10 @@ namespace Brofist.Combat
             rb.linearVelocity = direction.normalized * speed;
         }
 
-        public void Init(Collider2D spawnerCollider, Vector3 initDirection)
+        public void Initialize(float projSpeed, Vector3 initDirection, Collider2D spawnerCollider)
         {
             direction = initDirection;
+            speed = projSpeed;
             var angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             rb.rotation = angle;
             if (colliderProj != null && spawnerCollider != null)
@@ -47,18 +41,17 @@ namespace Brofist.Combat
         {
             if (other.isTrigger)
                 return;
-
-            var target = other.GetComponentInParent<IDamageable>();
-            if (target == null)
-                return;
+            
+            speed = 0f;
+            selfDestruction.enabled = true;
+            rb.linearVelocity = Vector2.zero;
+            
             var damageable = other.GetComponent<IDamageable>();
+
             if (damageable != null)
             {
-                speed = 0f;
-                selfDestruction.enabled = true;
-                rb.linearVelocity = Vector2.zero;
+                ConditDebugLog($"Projectile damageable: {damageable.GetType()}");
                 damageable.ReceiveDamage(damage);
-                LogInfo($"{other.gameObject.name} has been hit by Spikes");
             }
         }
     }

@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Brofist.Domain;
 using Brofist.Domain.Data;
 using UnityEngine;
@@ -8,7 +5,7 @@ using UnityEngine.Events;
 
 namespace Brofist.Combat
 {
-    public class BaseHealth : DebugMonoBehaviourScript, IDamageable
+    public class BaseHealth : DebuggableMonoBehaviour, IDamageable
     {
         [SerializeField] private HealthBank currentHealth;
         [SerializeField] private HealthStats healthStats;
@@ -17,7 +14,7 @@ namespace Brofist.Combat
         public bool IsDead { get; private set; }
         public UnityEvent onDie;
 
-        public float HealthPercent => currentHealth.HitPoints / healthStats.maxHealthBank.HitPoints;
+        public float HealthNorm => currentHealth.hitPoints / healthStats.maxHealthBank.hitPoints;
 
         public BaseHealth(bool isDead)
         {
@@ -25,14 +22,13 @@ namespace Brofist.Combat
         }
 
 
-        void Awake()
+        void Start()
         {
             var stats = healthStats.maxHealthBank;
             currentHealth = new HealthBank
             {
-                HitPoints = stats.HitPoints,
-                ResistPhys = stats.ResistPhys,
-                Statuses = new List<Status>()
+                hitPoints = stats.hitPoints,
+                resistPhys = stats.resistPhys
             };
         }
 
@@ -41,31 +37,13 @@ namespace Brofist.Combat
             if (IsDead || damage <= 0f)
                 return;
 
-            currentHealth.HitPoints -= damage;
-            LogInfo($"Received {damage} damage");
-            if (currentHealth.HitPoints <= 0f)
+            currentHealth.hitPoints -= damage;
+            ConditDebugLog($"Received {damage} damage");
+            if (currentHealth.hitPoints <= 0f)
             {
                 IsDead = true;
                 onDie?.Invoke();
             }
         }
-
-        public void AddStatus(Status status) => currentHealth.Statuses.Add(status);
-
-        public void RemoveStatus(Guid statusId)
-        {
-            var status = currentHealth.Statuses.FirstOrDefault(x => x.Id == statusId);
-            if (status != null)
-                currentHealth.Statuses.Remove(status);
-        }
-
-        // public void Tick(float deltaTime)
-        // {
-        //     foreach (var status in Statuses)
-        //     {
-        //         if (deltaTime >= status.TickDuration)
-        //             status.TickEffect.Invoke();
-        //     }
-        // }
     }
 }

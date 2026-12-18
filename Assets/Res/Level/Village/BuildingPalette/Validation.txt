@@ -1,2 +1,0 @@
-PASS: 4 buildings, 2 gate states, 51 tiles, 3 palettes, 3 prefabs. All sprites and palette transforms resolved in Unity 6000.6.10f1.
-Checked in a separate Unity project using the same editor version and original sprite metadata.

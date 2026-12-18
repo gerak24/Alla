@@ -3,20 +3,20 @@ using UnityEngine;
 
 namespace Brofist.Utils
 {
-    //TODO: Прыжок норм, этот тайме оставить для боевки и для статус-эффектов
     [Serializable]
     public class TimerCountdown
     {
-        public bool debugMod;
+        public bool debugging;
         public string name;
         [SerializeField] private float timeTotal;
         [SerializeField] private float timeCounter;
-        [field: SerializeField] public bool Enabled { get; private set; }
+        [field: SerializeField] public bool IsRunning { get; private set; }
         public bool IsFinished => timeCounter <= 0;
         public float Progress => 1 - timeCounter / timeTotal;
+        public float ProgressReversed => timeCounter / timeTotal;
 
-        public event Action OnStart = delegate { };
-        public event Action OnFinish = delegate { };
+        public event Action TimerStart = delegate { };
+        public event Action TimerStop = delegate { };
         public event Action OnTick = delegate { };
 
         public TimerCountdown(string name, float timeTotal)
@@ -33,47 +33,43 @@ namespace Brofist.Utils
 
         public void Start()
         {
-            if (debugMod)
+            if (debugging)
                 Debug.Log($"Timer {name} started. For: {timeTotal} seconds.");
             timeCounter = timeTotal;
-            if (!Enabled)
+            if (!IsRunning)
             {
-                Enabled = true;
-                OnStart.Invoke();
+                IsRunning = true;
+                TimerStart.Invoke();
             }
         }
 
         public void Stop()
         {
-            if (debugMod)
+            if (debugging)
                 Debug.Log($"Timer {name} stopped. After: {timeTotal - timeCounter} seconds.");
 
-            if (!Enabled)
+            if (IsRunning)
             {
-                Enabled = true;
-                OnFinish.Invoke();
+                IsRunning = false;
+                TimerStop.Invoke();
             }
         }
 
         public void Tick(float deltaTime)
         {
             OnTick.Invoke();
-            if (Enabled && timeCounter > 0)
+            if (IsRunning && timeCounter > 0)
                 timeCounter -= deltaTime;
-            if (Enabled && timeCounter <= 0)
+            if (IsRunning && timeCounter <= 0)
                 Stop();
         }
 
-        #region Service
-
         public void Reset() => timeCounter = timeTotal;
 
-        public void Pause() => Enabled = false;
+        public void Pause() => IsRunning = false;
 
-        public void Resume() => Enabled = true;
+        public void Resume() => IsRunning = true;
 
-        public void SwitchTimer() => Enabled = !Enabled;
-
-        #endregion
+        public void SwitchTimer() => IsRunning = !IsRunning;
     }
 }

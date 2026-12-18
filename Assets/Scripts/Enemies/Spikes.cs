@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Brofist.Enemies
 {
-    public class Spikes : DebugMonoBehaviourScript
+    public class Spikes : DebuggableMonoBehaviour
     {
         [SerializeField] public float damage = 5f;
 
@@ -13,7 +13,7 @@ namespace Brofist.Enemies
             if (damageable != null)
             {
                 damageable.ReceiveDamage(damage);
-                LogInfo($"{other.gameObject.name} has been hit by Spikes");
+                ConditDebugLog($"{other.gameObject.name} has been hit by Spikes");
             }
         }
     }

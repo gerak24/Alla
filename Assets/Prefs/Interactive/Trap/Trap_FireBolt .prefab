@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4732207945698634148}
-  m_Layer: 20
+  m_Layer: 23
   m_Name: SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 3506737375910705040}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.12, y: 0.91, z: 0}
+  m_LocalPosition: {x: 2.66, y: 0.91, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 803381666909527926}
   - component: {fileID: 8692730362020249738}
   - component: {fileID: 8547491814526596238}
-  m_Layer: 20
+  m_Layer: 23
   m_Name: Sensor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,7 +59,7 @@ Transform:
   m_GameObject: {fileID: 5101270658430098287}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.025, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -114,7 +114,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300182, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6588a76c0f5e25a5af8ad27ba748c11a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -159,17 +159,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.015625, y: 0}
+  m_Offset: {x: 0.01, y: 0.1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.47058824, y: 0.5}
+    pivot: {x: 0.47058824, y: 0.125}
     oldSize: {x: 0.53125, y: 0.25}
     newSize: {x: 0.53125, y: 0.25}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.53125, y: 0.25}
+  m_Size: {x: 0.5, y: 0.25}
   m_EdgeRadius: 0
 --- !u!114 &8547491814526596238
 MonoBehaviour:
@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99da5d1c5bbf4ef0917fbc8f9fd3ed75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.Sensor
-  debugMode: 0
+  debugging: 0
   collider: {fileID: 0}
   activateEvent:
     m_PersistentCalls:
@@ -212,7 +212,7 @@ GameObject:
   - component: {fileID: 4230111619022466218}
   - component: {fileID: 8524667251053461940}
   - component: {fileID: 7412813870141639165}
-  m_Layer: 20
+  m_Layer: 23
   m_Name: 'Trap_FireBolt '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +285,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300182, guid: 7810966f0f690954c87305933cabf2b0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6588a76c0f5e25a5af8ad27ba748c11a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -308,10 +308,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8622034ab8af3b46b63151866e1b605, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brofist.Combat.ProjectileSpawner
-  debugMode: 0
+  debugging: 0
   projectilePrefab: {fileID: 4874291101148684872, guid: 3ea1eabe74ee8e74eaa608c809943e52, type: 3}
   attackT: {fileID: 4732207945698634148}
   collider: {fileID: 7412813870141639165}
+  projSpeed: 6
+  projectileDirection: {x: -1, y: 0, z: 0}
 --- !u!61 &7412813870141639165
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -349,7 +351,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.010179043}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.47058824, y: 0.5}
+    pivot: {x: 0.47058824, y: 0.125}
     oldSize: {x: 0.53125, y: 0.25}
     newSize: {x: 0.40625, y: 0.5625}
     adaptiveTilingThreshold: 0.5

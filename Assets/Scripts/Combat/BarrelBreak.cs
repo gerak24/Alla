@@ -2,7 +2,7 @@
 
 namespace Brofist.Combat
 {
-    public class BarrelBreak : DebugMonoBehaviourScript
+    public class BarrelBreak : DebuggableMonoBehaviour
     {
         public void Break()
         {
